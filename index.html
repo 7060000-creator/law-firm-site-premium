@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Премиальный юридический сервис</title>
+    <!-- Подключение стилей и шрифтов -->
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/three@0.155.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.155.0/examples/js/controls/OrbitControls.js"></script>
+    <!-- GSAP для анимаций -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js"></script>
+</head>
+<body class="light-theme">
+    <header class="site-header">
+        <div class="container">
+            <div class="logo">Justice <span class="accent">Future</span></div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#hero">Главная</a></li>
+                    <li><a href="#about">О нас</a></li>
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#technology">Технологии</a></li>
+                    <li><a href="#cases">Кейсы</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+            <button id="themeToggle" class="theme-toggle" aria-label="Переключить тему">🌙</button>
+        </div>
+    </header>
+    <!-- Герой‑секция с 3D‑фоном -->
+    <section id="hero" class="hero-section">
+        <canvas id="heroCanvas"></canvas>
+        <div class="hero-content">
+            <h1 class="hero-title">Будущее юридических услуг</h1>
+            <p class="hero-subtitle">Наша миссия — объединить традиции права и цифровые технологии, чтобы защитить ваши интересы.</p>
+            <a href="#contact" class="cta-button">Получить консультацию</a>
+        </div>
+    </section>
+    <!-- Секция «О нас» с кинематографичным повествованием -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2>Кто мы</h2>
+            <p>Мы — команда юристов и инженеров, создающая инновационные решения для быстрого и безопасного правового обслуживания. Наш подход основан на данных, алгоритмах и многолетней экспертизе в праве.</p>
+        </div>
+    </section>
+    <!-- Секция «Метрики» с анимированными счётчиками -->
+    <section class="metrics-section">
+        <div class="container">
+            <div class="metrics-grid">
+                <div class="metric" data-target="1500">
+                    <span class="number">0</span>
+                    <p>Довольных клиентов</p>
+                </div>
+                <div class="metric" data-target="25">
+                    <span class="number">0</span>
+                    <p>Лет опыта</p>
+                </div>
+                <div class="metric" data-target="98">
+                    <span class="number">0</span>
+                    <p>Выигранных дел, %</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Секция «Услуги» с интерактивными карточками -->
+    <section id="services" class="services-section">
+        <div class="container">
+            <h2>Услуги</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="icon"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" stroke-width="4" stroke="currentColor" fill="none"></circle><path d="M20 32h24" stroke-width="4" stroke="currentColor" stroke-linecap="round"/></svg></div>
+                    <h3>Консультации</h3>
+                    <p>Персональные правовые консультации с использованием аналитики и AI‑подсказок.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="14" width="36" height="36" stroke-width="4" stroke="currentColor" fill="none"></rect><path d="M14 32h36" stroke-width="4" stroke="currentColor"/></svg></div>
+                    <h3>Сопровождение сделок</h3>
+                    <p>Комплексное сопровождение сделок любой сложности с использованием смарт‑контрактов.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32 8 44 56 20 56" stroke-width="4" stroke="currentColor" fill="none"></polygon></svg></div>
+                    <h3>Судебные дела</h3>
+                    <p>Представительство в судах и автоматизированная подготовка документов.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Секция «Технологии» -->
+    <section id="technology" class="technology-section">
+        <div class="container">
+            <h2>Технологии</h2>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h3>AI &amp; Аналитика</h3>
+                    <p>Используем нейронные сети для анализа данных и прогнозов исходов дел.</p>
+                </div>
+                <div class="tech-card">
+                    <h3>Смарт‑контракты</h3>
+                    <p>Создаём надёжные и прозрачные решения на базе блокчейн.</p>
+                </div>
+                <div class="tech-card">
+                    <h3>Кибербезопасность</h3>
+                    <p>Защита данных клиентов с помощью современных криптографических методов.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Секция «Кейсы» с интерактивной временной шкалой -->
+    <section id="cases" class="cases-section">
+        <div class="container">
+            <h2>Кейсы</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>2023</h3>
+                        <p>Автоматизация документооборота крупного холдинга, сократившая сроки подготовки договоров на 50%.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>2024</h3>
+                        <p>Защита прав интеллектуальной собственности через смарт‑контракты для стартап‑экосистемы.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>2025</h3>
+                        <p>Внедрение AI‑ассистента для онлайновых консультаций, увеличившего конверсию обращений на 30%.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Секция «Свяжитесь с нами» -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>Свяжитесь с нами</h2>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Имя</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Сообщение</label>
+                    <textarea id="message" name="message" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="cta-button">Отправить</button>
+            </form>
+        </div>
+    </section>
+    <!-- Чат‑виджет -->
+    <div id="chatWidget" class="chat-widget" aria-live="polite">
+        <div class="chat-header">Виртуальный ассистент</div>
+        <div id="chatMessages" class="chat-messages"></div>
+        <form id="chatForm" class="chat-form" autocomplete="off">
+            <input type="text" id="chatInput" placeholder="Введите сообщение..." aria-label="Введите сообщение">
+            <button type="submit">›</button>
+        </form>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
